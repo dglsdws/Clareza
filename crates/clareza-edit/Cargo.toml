@@ -1,0 +1,19 @@
+[package]
+name = "clareza-edit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clareza-federation = { path = "../clareza-federation" }
+clareza-geometry = { path = "../clareza-geometry" }
+clareza-i18n = { path = "../clareza-i18n" }
+clareza-model = { path = "../clareza-model" }
+clareza-schema = { path = "../clareza-schema" }
+clareza-step = { path = "../clareza-step" }
+glam = "0.34.3"
+thiserror = "2.0.18"
+
+[lints]
+workspace = true

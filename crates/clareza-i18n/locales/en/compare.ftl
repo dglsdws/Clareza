@@ -1,0 +1,123 @@
+compare-added = Added
+compare-removed = Removed
+compare-reshaped = Shape changed
+compare-moved = Moved
+compare-info = Information changed
+compare-shape = Shape
+compare-information = Information
+compare-change = Change
+compare-older = Earlier revision
+compare-failed = the comparison of the revisions failed
+compare-was = As it was before
+compare-unchanged = No change
+compare-others = Other models
+compare-no-geometry = None of the listed changes has geometry.
+compare-no-model = Open the new revision of the model to compare it with the earlier one.
+compare-reading = Reading { $name }…
+compare-newer = New revision
+compare-choose = Choose an open model…
+compare-button = Compare
+compare-choose-file = Choose file…
+compare-choose-file-tip = Opens the earlier revision only to compare
+compare-about = Elements are matched by GlobalId. The earlier revision is left out of clashes, IDS, integrity and the table.
+compare-end = End the comparison
+compare-swap = Swap earlier and new
+compare-export-tip = Export the listed changes
+compare-isolate-tip = Isolate the changes in X-Ray
+compare-new-name = New: { $new }
+compare-against = compared with { $old }
+compare-old-name = Earlier: { $old }
+compare-running = Comparing…
+compare-shifted = The whole model was shifted by { $offset }. This was not counted as a change in each element.
+compare-align = Align in 3D
+compare-align-tip = Shifts the earlier version onto the new one
+compare-reidentified =
+    { $n ->
+        [one] { $n } element
+       *[other] { $n } elements
+    } changed GlobalId and { $n ->
+        [one] was
+       *[other] were
+    } recognized by Tag, name or position.
+compare-repeated = Repeated GlobalIds: { $a } in the earlier one and { $b } in the new one.
+compare-same-count = { $same } unchanged · { $ms } ms
+compare-show-new = New
+compare-show-new-tip = New revision and the removed elements
+compare-show-both = Overlay
+compare-show-both-tip = Also how the moved and reshaped elements were
+compare-show-old = Earlier
+compare-show-old-tip = Only the earlier revision
+compare-group-tip = Group the list by
+compare-search = Name, class, GlobalId, property…
+compare-options-tip = Tolerance and ignored information
+compare-tolerance = Tolerance
+compare-tolerance-tip = Difference in position or shape that does not count as a change
+compare-ignore-hint = To ignore a piece of information, use the button beside it in the details.
+compare-ignored = Ignored
+compare-restore = Consider again
+compare-whole-set = { $set } (all)
+compare-restore-step = Consider property again
+compare-equal = The two revisions are the same.
+compare-none-shown = No change with these filters.
+compare-previous = Previous change
+compare-next = Next change
+compare-issue-tip = Record an issue with this view
+compare-ignore-step = Ignore property in the comparison
+compare-of-element = Revision: { $kinds }
+compare-still-running = The comparison is still running. Try again later.
+compare-not-open = No comparison of revisions is open.
+compare-file-model = model
+compare-export = Export changes
+compare-file = { $stem } - changes.{ $ext }
+compare-exported =
+    { $n ->
+        [one] { $n } change
+       *[other] { $n } changes
+    } in { $file }
+compare-export-failed = Could not export: { $e }
+compare-rotation = rotated { $angle }°
+compare-n-info = { $n } pieces of information
+compare-only-new = Only in the new revision.
+compare-only-old = Only in the earlier revision.
+compare-moved-by = Moved: { $motion }
+compare-without-geometry = no geometry
+compare-box = Bounding box
+compare-volume = Volume
+compare-ignore-set = Ignore this set in the whole comparison
+compare-ignore-one = Ignore this information in the whole comparison
+compare-col-shift = Displacement [m]
+compare-col-rotation = Rotation [°]
+compare-col-volume-old = Earlier volume [m³]
+compare-col-volume-new = New volume [m³]
+compare-col-volume-diff = Volume difference [m³]
+compare-col-set = Set
+compare-col-old = Earlier value
+compare-col-new = New value
+revision-title = Another revision of the same model?
+revision-about = Judging by the names, these files are revisions of the same model:
+revision-open = Already open
+revision-opening = Opening
+revision-which = The names do not tell which one is newer. Which one is it?
+revision-compare-hint = Compare shows what changed from the earlier one to the one already open. The earlier one is left out of the checks and closes together with the comparison.
+revision-replace-hint = Replace puts the new revision in the place of the earlier one, with the same position, color and discipline. Issues and clashes stay linked to the same elements. No file is changed.
+revision-then-compare = Then show what changed between the two
+revision-replace = Replace the earlier one
+revision-keep = Keep both
+revision-keep-tip = Opens it as one more model. Both go into the checks, and whatever did not change appears twice.
+revision-skip = Do not open
+revision-skip-tip = The scene stays as it is
+compare-key-attributes = Attributes
+compare-key-type = Type
+compare-key-materials = Materials
+compare-key-category = Category
+compare-key-classifications = Classifications
+compare-key-systems = Systems
+compare-key-layers = Layers
+compare-key-location = Location
+compare-key-class = Class
+compare-key-name = Name
+compare-key-description = Description
+compare-key-element = Element
+compare-key-inside = Inside
+revision-older = earlier
+revision-newer = newer

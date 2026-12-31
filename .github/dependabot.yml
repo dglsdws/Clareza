@@ -1,0 +1,11 @@
+# Only the pieces of the workflows. The libraries of the program are updated by
+# hand, with the tests on real models.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

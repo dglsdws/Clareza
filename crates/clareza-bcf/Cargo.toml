@@ -1,0 +1,18 @@
+[package]
+name = "clareza-bcf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clareza-i18n = { path = "../clareza-i18n" }
+clareza-xml = { path = "../clareza-xml" }
+jiff = "1.1.1"
+glam = "0.34.3"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.18"
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true

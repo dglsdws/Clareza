@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "Example",
+  "about": "Shows what an extension can add. Copy it and change it as you like.",
+  "version": "1.0",
+  "permissions": ["project"],
+  "buttons": [
+    {
+      "name": "List elements",
+      "script": "window.lua",
+      "about": "Opens a window, asks what to list and shows the list",
+      "icon": "list-checks"
+    },
+    {
+      "name": "Elements by class",
+      "script": "chart.lua",
+      "about": "A chart in a window that stays open. Its icon is an image of the extension",
+      "icon": "icons/chart.png"
+    }
+  ],
+  "panels": [
+    {
+      "name": "Fire rating of doors",
+      "script": "panel.lua",
+      "about": "How many doors have no FireRating, by storey",
+      "icon": "fire"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Data check",
+      "script": "section.lua",
+      "classes": ["IfcDoor", "IfcWindow", "IfcWall"]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Repeated space names",
+      "script": "check.lua",
+      "about": "Two spaces on the same storey cannot have the same name"
+    }
+  ]
+}

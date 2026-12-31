@@ -1,0 +1,66 @@
+[package]
+name = "clareza-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clareza-bcf = { path = "../clareza-bcf" }
+clareza-clash = { path = "../clareza-clash" }
+clareza-clean = { path = "../clareza-clean" }
+clareza-core = { path = "../clareza-core" }
+clareza-diff = { path = "../clareza-diff" }
+clareza-edit = { path = "../clareza-edit" }
+clareza-federation = { path = "../clareza-federation" }
+clareza-geometry = { path = "../clareza-geometry" }
+clareza-i18n = { path = "../clareza-i18n" }
+clareza-ids = { path = "../clareza-ids" }
+clareza-integrity = { path = "../clareza-integrity" }
+clareza-mcp = { path = "../clareza-mcp" }
+clareza-model = { path = "../clareza-model" }
+clareza-script = { path = "../clareza-script" }
+clareza-step = { path = "../clareza-step" }
+bytemuck = { version = "1.25.2", features = ["derive"] }
+jiff = "1.1.1"
+# `system_fonts`: a letter that the font of the program does not have (Japanese,
+# Hebrew, Arabic…) comes from the fonts of the computer.
+eframe = { version = "0.38.1", default-features = false, features = ["wgpu", "default_fonts", "accesskit", "persistence", "clipboard", "system_fonts"] }
+egui-phosphor = "0.15"
+egui_extras = { version = "0.38.1", default-features = false }
+glam = "0.34.3"
+rayon = "1.12.0"
+rfd = "0.18.0"
+ron = "0.12.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+# The notice of a new version. Trusts what the system trusts: some companies
+# inspect the connections with a certificate of their own. `ring` instead of the
+# default of `rustls`, which needs more tools to compile.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3.6.1", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+
+[dev-dependencies]
+pollster = "1.0.3"
+
+[target.'cfg(windows)'.dependencies]
+winit = { version = "0.30.13", default-features = false }
+
+# On Linux, `eframe` leaves out the name of the window (the desktop finds the
+# icon through it), the title bar and the clipboard of Wayland. Turning them on
+# in `eframe` itself would also bring OpenGL libraries that are not used.
+[target.'cfg(target_os = "linux")'.dependencies]
+egui-winit = { version = "0.38.1", default-features = false, features = ["wayland", "x11"] }
+winit = { version = "0.30.13", default-features = false, features = ["wayland-csd-adwaita"] }
+
+# Files opened with a double click (`open_files`) and work with the window
+# hidden (`awake`). The same versions as `eframe`.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6.2"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "block2", "bitflags", "NSArray", "NSNotification", "NSOperation", "NSProcessInfo", "NSString", "NSURL"] }
+
+[lints]
+workspace = true

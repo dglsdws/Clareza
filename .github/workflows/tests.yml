@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  # Smaller files, to fit in the cache.
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        # In a private repository, the free time of macOS runs out ten times
+        # faster: there it only runs when asked for, in the Actions tab.
+        system: >-
+          ${{ fromJSON((!github.event.repository.private || github.event_name == 'workflow_dispatch')
+          && '["windows-latest", "ubuntu-latest", "macos-latest"]'
+          || '["windows-latest", "ubuntu-latest"]') }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: tests-${{ matrix.system }}-${{ hashFiles('Cargo.lock') }}
+      - run: rustc --version
+      - if: matrix.system == 'ubuntu-latest'
+        run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace --no-fail-fast
+      # Our copy of the title bar, outside the workspace.
+      - if: matrix.system == 'ubuntu-latest'
+        run: cargo test --locked -p sctk-adwaita

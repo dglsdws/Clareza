@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Clareza
+GenericName=BIM coordination
+GenericName[pt_BR]=Coordenação BIM
+Comment=View, check and coordinate IFC models
+Comment[pt_BR]=Visualizar, verificar e coordenar modelos IFC
+Exec=clareza-app %F
+Icon=clareza
+Terminal=false
+Categories=Graphics;Engineering;
+StartupWMClass=clareza
+MimeType=application/x-clareza-session;

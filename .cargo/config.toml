@@ -1,0 +1,7 @@
+[alias]
+xtask = "run --package xtask --"
+
+# Windows: the C library goes inside the `.exe`. Otherwise it needs the "Visual
+# C++ Redistributable", which a newly installed Windows does not have.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "Exemplo",
+  "about": "Mostra o que uma extensão pode acrescentar. Copie e mude à vontade.",
+  "version": "1.0",
+  "permissions": ["project"],
+  "buttons": [
+    {
+      "name": "Listar elementos",
+      "script": "window.lua",
+      "about": "Abre uma janela, pergunta o que listar e mostra a lista",
+      "icon": "list-checks"
+    },
+    {
+      "name": "Elementos por classe",
+      "script": "chart.lua",
+      "about": "Um gráfico em uma janela que fica aberta. O ícone é uma imagem da própria extensão",
+      "icon": "icons/chart.png"
+    }
+  ],
+  "panels": [
+    {
+      "name": "Fogo nas portas",
+      "script": "panel.lua",
+      "about": "Quantas portas estão sem FireRating, por pavimento",
+      "icon": "fire"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Conferência",
+      "script": "section.lua",
+      "classes": ["IfcDoor", "IfcWindow", "IfcWall"]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Nomes de ambiente repetidos",
+      "script": "check.lua",
+      "about": "Dois ambientes do mesmo pavimento não podem ter o mesmo nome"
+    }
+  ]
+}

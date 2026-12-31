@@ -1,0 +1,27 @@
+[package]
+name = "sctk-adwaita"
+version = "0.10.1"
+edition = "2021"
+authors = ["Poly <marynczak.bartlomiej@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/PolyMeilex/sctk-adwaita"
+description = "Adwaita-like SCTK Frame"
+publish = false
+
+[dependencies]
+ab_glyph = "0.2.17"
+log = "0.4"
+memmap2 = "0.9.0"
+smithay-client-toolkit = { version = "0.19.0", default-features = false }
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+
+[features]
+# `winit` asks for it by name.
+ab_glyph = []
+
+# The code stays as it was published, except for the title.
+[lints.rust]
+mismatched_lifetime_syntaxes = "allow"
+
+[lints.clippy]
+all = "allow"

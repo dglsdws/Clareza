@@ -1,0 +1,222 @@
+{
+  "en": [
+    {
+      "name": "Architecture",
+      "rules": [
+        {
+          "name": "Minimum door width",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcDoor"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "measure": "width"
+                },
+                "op": "at_least",
+                "value": "90 cm"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Walls with a fire rating",
+          "severity": "warning",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "contains",
+                "value": "IfcWall"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "prop": {
+                    "prop": "FireRating"
+                  }
+                },
+                "op": "filled",
+                "value": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Minimum corridor width",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcSpace"
+              },
+              {
+                "column": {
+                  "room": "room"
+                },
+                "op": "contains",
+                "value": "corridor"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "room": "narrowest"
+                },
+                "op": "at_least",
+                "value": "1.2 m"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coordination",
+      "rules": [
+        {
+          "name": "Clearance around the equipment",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcEnergyConversionDevice"
+              }
+            ]
+          },
+          "space": {
+            "around": "80 cm"
+          }
+        },
+        {
+          "name": "Names of the files",
+          "files": "Clinic_[Architectural|Structural|HVAC]"
+        }
+      ]
+    }
+  ],
+  "pt-BR": [
+    {
+      "name": "Arquitetura",
+      "rules": [
+        {
+          "name": "Largura mínima das portas",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcDoor"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "measure": "width"
+                },
+                "op": "at_least",
+                "value": "90 cm"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Paredes com resistência ao fogo",
+          "severity": "warning",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "contains",
+                "value": "IfcWall"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "prop": {
+                    "prop": "FireRating"
+                  }
+                },
+                "op": "filled",
+                "value": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Largura mínima dos corredores",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcSpace"
+              },
+              {
+                "column": {
+                  "room": "room"
+                },
+                "op": "contains",
+                "value": "corridor"
+              }
+            ]
+          },
+          "require": {
+            "conditions": [
+              {
+                "column": {
+                  "room": "narrowest"
+                },
+                "op": "at_least",
+                "value": "1.2 m"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coordenação",
+      "rules": [
+        {
+          "name": "Espaço livre em volta dos equipamentos",
+          "where": {
+            "conditions": [
+              {
+                "column": "class",
+                "op": "equals",
+                "value": "IfcEnergyConversionDevice"
+              }
+            ]
+          },
+          "space": {
+            "around": "80 cm"
+          }
+        },
+        {
+          "name": "Nomes dos arquivos",
+          "files": "Clinic_[Architectural|Structural|HVAC]"
+        }
+      ]
+    }
+  ]
+}

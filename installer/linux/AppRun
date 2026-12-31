@@ -1,0 +1,8 @@
+#!/bin/sh
+# Entry of the AppImage. A file, or nothing, opens the window; anything else is
+# for the command line: the AI programs start `Clareza.AppImage mcp`.
+here=$(dirname "$(readlink -f "$0")")
+case "$1" in
+"" | */* | *.*) exec "$here/usr/bin/clareza-app" "$@" ;;
+*) exec "$here/usr/bin/clareza" "$@" ;;
+esac
